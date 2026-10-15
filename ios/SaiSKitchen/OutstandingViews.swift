@@ -132,11 +132,12 @@ struct OutstandingReportView: View {
                                         payFor = row
                                     }.buttonStyle(.bordered).tint(theme.primary)
                                     Button("+ Previous due") { dueFor = store.customers.first { $0.id == row.customerId } }.buttonStyle(.bordered).tint(theme.primary)
-                                    if row.balance > 0.004 {
-                                        Button("WhatsApp reminder") {
-                                            if let u = whatsAppURL(phone: row.phone, text: reminder(row, cur)) { openURL(u) }
-                                        }.buttonStyle(.bordered).tint(theme.primary)
-                                    }
+                                }
+                                .lineLimit(1)
+                                if row.balance > 0.004 {
+                                    Button("WhatsApp reminder") {
+                                        if let u = whatsAppURL(phone: row.phone, text: reminder(row, cur)) { openURL(u) }
+                                    }.buttonStyle(.bordered).tint(theme.primary).lineLimit(1)
                                 }
                             }
                             .padding(14)

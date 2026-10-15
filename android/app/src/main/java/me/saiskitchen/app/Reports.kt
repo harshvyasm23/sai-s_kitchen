@@ -99,6 +99,7 @@ fun reminderText(r: OutstandingRow, label: String, cur: String): String =
     "Hello ${r.name.trim().split(" ").first()}, this is Sai's Kitchen. Your balance for $label is ${Fmt.currency(r.balance, cur)}. " +
         "Please pay by bank transfer: IBAN ${PaymentDetails.IBAN}, BIC ${PaymentDetails.BIC}. Thank you! 🙏"
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 fun OutstandingScreen(store: KitchenStore, onClose: () -> Unit) {
     var month by remember { mutableStateOf(LocalDate.now()) }
@@ -142,10 +143,13 @@ fun OutstandingScreen(store: KitchenStore, onClose: () -> Unit) {
                     Text(if (r.balance <= 0.004) "PAID" else Fmt.currency(r.balance, cur), fontWeight = FontWeight.Bold, fontSize = 17.sp,
                         color = if (r.balance <= 0.004) Brand.secondary else Brand.primary)
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { payFor = r }) { Text("Record payment") }
-                    OutlinedButton(onClick = { dueFor = store.customers.firstOrNull { it.id == r.customerId } }) { Text("+ Previous due") }
-                    if (r.balance > 0.004) OutlinedButton(onClick = { openWhatsApp(context, r.phone, reminderText(r, label, cur)) }) { Text("WhatsApp reminder") }
+                Spacer(Modifier.height(10.dp))
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    OutlinedButton(onClick = { payFor = r }) { Text("Record payment", maxLines = 1) }
+                    OutlinedButton(onClick = { dueFor = store.customers.firstOrNull { it.id == r.customerId } }) { Text("+ Previous due", maxLines = 1) }
+                    if (r.balance > 0.004) OutlinedButton(onClick = { openWhatsApp(context, r.phone, reminderText(r, label, cur)) }) { Text("WhatsApp reminder", maxLines = 1) }
                 }
             }
         }
