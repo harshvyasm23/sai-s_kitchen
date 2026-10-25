@@ -50,10 +50,13 @@ fun DashboardScreen(store: KitchenStore, onOpen: (String) -> Unit = {}) {
     val cur = store.settings.currency
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        GradientBox(Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp))) {
+        GradientBox(Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))) {
             Column(Modifier.statusBarsPadding().padding(24.dp).padding(top = 24.dp, bottom = 12.dp)) {
-                Text("Sai's Kitchen", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Bold)
-                Text("Tiffin Tracker & Invoicing", color = Color.White.copy(alpha = 0.9f), fontSize = 15.sp)
+                Text("Sai's Kitchen", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
+                Spacer(Modifier.height(6.dp))
+                Box(Modifier.clip(RoundedCornerShape(50)).background(Brand.yellow).padding(horizontal = 12.dp, vertical = 5.dp)) {
+                    Text("Pure veg • Homemade • Fresh", color = Brand.ink, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)
+                }
             }
         }
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -125,11 +128,11 @@ fun DashboardScreen(store: KitchenStore, onOpen: (String) -> Unit = {}) {
 @Composable
 private fun MetricCard(label: String, value: String, icon: ImageVector, color: Color, modifier: Modifier) {
     AppCard(modifier) {
-        Box(Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(color.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = color)
+        Box(Modifier.size(42.dp).clip(RoundedCornerShape(14.dp)).background(color), contentAlignment = Alignment.Center) {
+            Icon(icon, null, tint = Color.White)
         }
         Spacer(Modifier.height(10.dp))
-        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
-        Text(value, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+        Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        Text(value, fontWeight = FontWeight.Black, fontSize = 24.sp, letterSpacing = (-0.5).sp)
     }
 }

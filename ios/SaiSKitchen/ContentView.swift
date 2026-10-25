@@ -120,8 +120,11 @@ struct DashboardView: View {
     }
 
     private var header: some View {
-        LinearGradient(colors: [theme.primary, theme.secondary], startPoint: .topLeading, endPoint: .bottomTrailing)
-            .frame(height: 190)
+        theme.green
+            .frame(height: 200)
+            .overlay(alignment: .topTrailing) { Circle().fill(theme.warning).frame(width: 150, height: 150).offset(x: 40, y: -30) }
+            .overlay(alignment: .bottomTrailing) { Circle().fill(theme.primary).frame(width: 70, height: 70).offset(x: -30, y: 26) }
+            .clipShape(.rect(bottomLeadingRadius: 40, bottomTrailingRadius: 40))
             .overlay(alignment: .bottomLeading) {
                 VStack(alignment: .leading, spacing: 7) {
                     HStack {
@@ -138,11 +141,14 @@ struct DashboardView: View {
                             .background(.white.opacity(0.18), in: .capsule)
                     }
                     Text("Sai's Kitchen")
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
+                        .font(.system(size: 40, weight: .black, design: .rounded))
+                        .tracking(-1)
                         .foregroundStyle(.white)
-                    Text("Tiffin Tracker & Invoicing")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.white.opacity(0.9))
+                    Text("Pure veg \u{2022} Homemade \u{2022} Fresh")
+                        .font(.footnote.weight(.heavy))
+                        .foregroundStyle(theme.ink)
+                        .padding(.horizontal, 12).padding(.vertical, 5)
+                        .background(theme.warning, in: .capsule)
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 30)

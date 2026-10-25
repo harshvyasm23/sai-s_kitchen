@@ -1,40 +1,42 @@
 import SwiftUI
 
 struct AppTheme {
-    let primary = Color(hex: 0xFF6B35)
-    let primaryDark = Color(hex: 0xE85A2A)
-    let secondary = Color(hex: 0xF7931E)
-    let success = Color(hex: 0x10B981)
-    let warning = Color(hex: 0xF59E0B)
-    let error = Color(hex: 0xEF4444)
-    let info = Color(hex: 0x3B82F6)
+    let primary = Color(hex: 0xFF5A1F)     // chili
+    let primaryDark = Color(hex: 0xE04812)
+    let secondary = Color(hex: 0x8E1B3D)   // maroon
+    let success = Color(hex: 0x178A4A)     // leaf green
+    let warning = Color(hex: 0xFFC72C)     // haldi
+    let error = Color(hex: 0xD92D20)
+    let info = Color(hex: 0x3B6FE0)
+    let green = Color(hex: 0x178A4A)
+    let ink = Color(hex: 0x1C1410)
 
     func background(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x0F1419) : Color(hex: 0xFFF8F0)
+        scheme == .dark ? Color(hex: 0x15110E) : Color(hex: 0xFFF1D6)
     }
 
     func secondaryBackground(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x1A1F29) : Color(hex: 0xFFF3E6)
+        scheme == .dark ? Color(hex: 0x211B16) : Color(hex: 0xFFE3A3)
     }
 
     func surface(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x1A1F29) : .white
+        scheme == .dark ? Color(hex: 0x211B16) : Color(hex: 0xFFFBF2)
     }
 
     func elevatedSurface(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x242B38) : .white
+        scheme == .dark ? Color(hex: 0x332A22) : .white
     }
 
     func text(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0xF9FAFB) : Color(hex: 0x2D3142)
+        scheme == .dark ? Color(hex: 0xFFF1D6) : Color(hex: 0x1C1410)
     }
 
     func secondaryText(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x9CA3AF) : Color(hex: 0x6B7280)
+        scheme == .dark ? Color(hex: 0xC9BBA6) : Color(hex: 0x5E5246)
     }
 
     func border(_ scheme: ColorScheme) -> Color {
-        scheme == .dark ? Color(hex: 0x374151) : Color(hex: 0xE5E7EB)
+        scheme == .dark ? Color(hex: 0x4A3F35) : Color(hex: 0xE6D6B8)
     }
 }
 
@@ -48,10 +50,15 @@ extension Color {
 }
 
 extension View {
+    /// Sticker-style card: thick ink outline and a hard offset shadow.
     func appCardStyle(_ scheme: ColorScheme) -> some View {
-        self
-            .background(AppTheme().surface(scheme))
-            .clipShape(.rect(cornerRadius: 16))
-            .shadow(color: .black.opacity(scheme == .dark ? 0.28 : 0.08), radius: 10, x: 0, y: 4)
+        let theme = AppTheme()
+        let line = theme.text(scheme)
+        let shadow = scheme == .dark ? theme.primary.opacity(0.55) : line
+        return self
+            .background(theme.surface(scheme), in: .rect(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).stroke(line, lineWidth: 2))
+            .background(RoundedRectangle(cornerRadius: 22).fill(shadow).offset(x: 4, y: 4))
+            .padding(.trailing, 4).padding(.bottom, 4)
     }
 }

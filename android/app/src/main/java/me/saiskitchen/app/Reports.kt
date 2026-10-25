@@ -141,7 +141,7 @@ fun OutstandingScreen(store: KitchenStore, onClose: () -> Unit) {
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Text(if (r.balance <= 0.004) "PAID" else Fmt.currency(r.balance, cur), fontWeight = FontWeight.Bold, fontSize = 17.sp,
-                        color = if (r.balance <= 0.004) Brand.secondary else Brand.primary)
+                        color = if (r.balance <= 0.004) Brand.success else Brand.primary)
                 }
                 Spacer(Modifier.height(10.dp))
                 androidx.compose.foundation.layout.FlowRow(

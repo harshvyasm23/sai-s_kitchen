@@ -101,13 +101,14 @@ fun AppRoot(store: KitchenStore, sharedText: String? = null) {
         bottomBar = {
             Column {
             update?.let { UpdateBanner(it) }
-            NavigationBar {
+            NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                 TABS.forEachIndexed { i, t ->
                     NavigationBarItem(
                         selected = tab == i, onClick = { tab = i },
                         icon = { Icon(t.icon, t.label) },
                         label = { Text(t.label, maxLines = 1, style = MaterialTheme.typography.labelSmall) },
                         alwaysShowLabel = true,
+                        colors = NavigationBarItemDefaults.colors(indicatorColor = Brand.yellow, selectedIconColor = Brand.ink, selectedTextColor = MaterialTheme.colorScheme.onSurface),
                     )
                 }
             }

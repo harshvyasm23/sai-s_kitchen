@@ -81,7 +81,7 @@ fun KitchenPlanScreen(store: KitchenStore, onOpen: (String) -> Unit, onClose: ()
                                 when {
                                     e != null -> Text("✓ Entry saved ${Fmt.currency(e.total, cur)}", fontSize = 12.sp, color = Brand.success)
                                     p.skipped || holiday -> Text("Skipped", fontSize = 12.sp, color = Brand.error)
-                                    else -> Text("Pending", fontSize = 12.sp, color = Brand.secondary)
+                                    else -> Text("Pending", fontSize = 12.sp, color = Brand.secondary, fontWeight = FontWeight.Bold)
                                 }
                             }
                             if (!p.skipped && !holiday) Column(horizontalAlignment = Alignment.CenterHorizontally) {

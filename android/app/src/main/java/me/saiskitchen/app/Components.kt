@@ -1,6 +1,9 @@
 package me.saiskitchen.app
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -25,15 +28,20 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
 
+/** Sticker-style card: thick ink outline and a hard offset shadow. */
 @Composable
 fun AppCard(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
-    val m = if (onClick != null) modifier.clickable { onClick() } else modifier
-    Card(
-        modifier = m.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp),
-    ) { Column(Modifier.padding(16.dp), content = content) }
+    val line = MaterialTheme.colorScheme.onSurface
+    val shadow = if (isSystemInDarkTheme()) Brand.primary.copy(alpha = 0.55f) else line
+    val shape = RoundedCornerShape(22.dp)
+    val m = if (onClick != null) Modifier.clip(shape).clickable { onClick() } else Modifier
+    Box(modifier.fillMaxWidth().padding(end = 4.dp, bottom = 4.dp)) {
+        Box(Modifier.matchParentSize().offset(4.dp, 4.dp).background(shadow, shape))
+        Column(
+            m.fillMaxWidth().background(MaterialTheme.colorScheme.surface, shape).border(2.dp, line, shape).padding(16.dp),
+            content = content,
+        )
+    }
 }
 
 @Composable
@@ -61,7 +69,7 @@ fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String) 
     OutlinedTextField(
         value = value, onValueChange = onChange, singleLine = true, modifier = Modifier.fillMaxWidth(),
         placeholder = { Text(placeholder) }, leadingIcon = { Icon(Icons.Default.Search, null) },
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(18.dp),
     )
 }
 
@@ -102,7 +110,7 @@ fun DateField(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, mod
 fun TabScreen(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text(title, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Text(title, fontSize = 36.sp, fontWeight = FontWeight.Black, letterSpacing = (-1).sp)
         content()
     }
 }
@@ -117,7 +125,7 @@ fun OverlayScaffold(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(title, fontWeight = FontWeight.Bold) },
+                title = { Text(title, fontWeight = FontWeight.Black, letterSpacing = (-0.5).sp) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } },
                 actions = actions,
             )
@@ -183,10 +191,12 @@ fun CustomerPickRow(c: Customer, selected: Boolean, onToggle: () -> Unit) {
     }
 }
 
+/** Hero block: flat leaf green with two big sticker circles. */
 @Composable
 fun GradientBox(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    Box(
-        modifier.background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Brand.primary, Brand.secondary))),
-        content = content,
-    )
+    Box(modifier.background(Brand.green)) {
+        Box(Modifier.align(Alignment.TopEnd).offset(40.dp, (-30).dp).size(150.dp).background(Brand.yellow, androidx.compose.foundation.shape.CircleShape))
+        Box(Modifier.align(Alignment.BottomEnd).offset((-30).dp, 26.dp).size(70.dp).background(Brand.primary, androidx.compose.foundation.shape.CircleShape))
+        content()
+    }
 }
