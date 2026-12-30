@@ -97,7 +97,7 @@ fun openWhatsApp(context: android.content.Context, phone: String, text: String) 
 
 fun reminderText(r: OutstandingRow, label: String, cur: String): String =
     "Hello ${r.name.trim().split(" ").first()}, this is Sai's Kitchen. Your balance for $label is ${Fmt.currency(r.balance, cur)}. " +
-        "Please pay by bank transfer: IBAN ${PaymentDetails.IBAN}, BIC ${PaymentDetails.BIC}. Thank you! 🙏"
+        "Thank you! 🙏"
 
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable

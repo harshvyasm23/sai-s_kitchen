@@ -214,7 +214,7 @@ struct MoneyView: View {
 
     private func reminder(_ r: OutstandingRow, label: String, cur: String) -> String {
         let first = r.name.split(separator: " ").first.map(String.init) ?? r.name
-        return "Hello \(first), this is Sai's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Please pay by bank transfer: IBAN BE40 9676 8333 5963, BIC TRWIBEB1XXX. Thank you! \u{1F64F}"
+        return "Hello \(first), this is Sai's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Thank you! \u{1F64F}"
     }
 
     var body: some View {

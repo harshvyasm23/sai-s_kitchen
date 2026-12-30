@@ -200,10 +200,7 @@ object InvoicePdf {
             y += 30f
         }
         y += 16f
-        c.drawText("Payment Details:", M + 6f, y, paint(10f, MAROON, true))
-        c.drawText("BIC: ${PaymentDetails.BIC}", M + 6f, y + 15f, paint(10f, MAROON))
-        c.drawText("IBAN: ${PaymentDetails.IBAN}", M + 6f, y + 30f, paint(10f, MAROON))
-        c.drawText("Note: Thank you for your business! Payment is due within 7 days.", M + 6f, y + 56f, paint(10f, MAROON))
+        c.drawText("Note: Thank you for your business! Payment is due within 7 days.", M + 6f, y, paint(10f, MAROON))
         footer()
         doc.finishPage(page)
         return pageNo
@@ -294,8 +291,3 @@ object InvoicePdf {
     private fun fill(color: Int) = Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color }
 }
 
-/** Same bank details as the iPhone app's invoice. Edit here if they change. */
-object PaymentDetails {
-    const val BIC = "TRWIBEB1XXX"
-    const val IBAN = "BE40 9676 8333 5963"
-}

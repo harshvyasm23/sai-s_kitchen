@@ -128,8 +128,6 @@ object ReportPdf {
             c.drawText(dash(paidSum.cents()), 500f, y, paint(10f, TEXT, true, Paint.Align.RIGHT))
             c.drawText(money(totalOutstanding), W - M - 6f, y, paint(12f, ORANGE, true, Paint.Align.RIGHT))
             y += 40f
-            c.drawText("Payment Details:", M + 6f, y, paint(10f, MAROON, true))
-            c.drawText("BIC: ${PaymentDetails.BIC}   IBAN: ${PaymentDetails.IBAN}", M + 6f, y + 15f, paint(10f, MAROON))
         }
         footer()
         doc.finishPage(page)

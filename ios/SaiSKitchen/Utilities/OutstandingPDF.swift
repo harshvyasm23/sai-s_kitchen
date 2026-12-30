@@ -127,8 +127,6 @@ enum OutstandingPDF {
                 right(dash(paidSum.roundedToCents), 500, y, size: 10, bold: true)
                 right(money(totalOutstanding), page.width - m - 6, y, size: 12, bold: true, color: orange)
                 y += 40
-                draw("Payment Details:", x: m + 6, y: y, w: 300, size: 10, bold: true, color: maroon)
-                draw("BIC: TRWIBEB1XXX   IBAN: BE40 9676 8333 5963", x: m + 6, y: y + 15, w: 400, size: 10, color: maroon)
             }
             footer(ctx)
         }

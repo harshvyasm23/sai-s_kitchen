@@ -200,10 +200,7 @@ enum InvoicePDFGenerator {
             y += 30
         }
         y += 16
-        draw("Payment Details:", x: m + 6, y: y, w: 300, size: 10, bold: true, color: maroon)
-        draw("BIC: TRWIBEB1XXX", x: m + 6, y: y + 15, w: 300, size: 10, color: maroon)
-        draw("IBAN: BE40 9676 8333 5963", x: m + 6, y: y + 30, w: 300, size: 10, color: maroon)
-        draw("Note: Thank you for your business! Payment is due within 7 days.", x: m + 6, y: y + 56, w: 500, size: 10, color: maroon)
+        draw("Note: Thank you for your business! Payment is due within 7 days.", x: m + 6, y: y, w: 500, size: 10, color: maroon)
         footer()
     }
 
