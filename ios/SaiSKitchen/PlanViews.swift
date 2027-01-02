@@ -214,7 +214,7 @@ struct MoneyView: View {
 
     private func reminder(_ r: OutstandingRow, label: String, cur: String) -> String {
         let first = r.name.split(separator: " ").first.map(String.init) ?? r.name
-        return "Hello \(first), this is Sai's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Thank you! \u{1F64F}"
+        return "Hello \(first), this is Pahi's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Thank you! \u{1F64F}"
     }
 
     var body: some View {
@@ -311,7 +311,7 @@ struct MoneyView: View {
     }
 }
 
-/// Draws the weekly tiffin menu as a shareable image in the Sai's Kitchen colours.
+/// Draws the weekly tiffin menu as a shareable image in the Pahi's Kitchen colours.
 enum MenuPoster {
     static func render(menu: [String: String], price: Double) -> UIImage {
         let w: CGFloat = 1080, h: CGFloat = 1620
@@ -337,7 +337,7 @@ enum MenuPoster {
             for x in stride(from: 20, to: Int(w), by: 54) { for y in stride(from: 20, to: Int(h), by: 54) { c.fillEllipse(in: CGRect(x: x - 4, y: y - 4, width: 8, height: 8)) } }
             green.setFill(); c.fill(CGRect(x: 0, y: 0, width: w, height: 250))
             draw("|| Jai Siya Ram || Jai Sai Nath ||", centerX: w / 2, y: 22, size: 30, color: gold, bold: false)
-            draw("Sai's Kitchen", centerX: w / 2, y: 62, size: 92, color: .white, bold: true)
+            draw("Pahi's Kitchen", centerX: w / 2, y: 62, size: 92, color: .white, bold: true)
             draw("Taste That Feels Like Home", centerX: w / 2, y: 178, size: 34, color: gold, bold: false)
             maroon.setFill(); c.fill(CGRect(x: 0, y: 250, width: w, height: 90))
             draw("WEEKLY TIFFIN MENU  \u{2022}  \(price.clean)\u{20AC} PER TIFFIN", centerX: w / 2, y: 275, size: 40, color: .white, bold: true)
@@ -362,7 +362,7 @@ enum MenuPoster {
             let fy = h - 150
             green.setFill(); c.fill(CGRect(x: 0, y: fy, width: w, height: 150))
             draw("Call / WhatsApp: 0442355458", centerX: w / 2, y: fy + 30, size: 40, color: .white, bold: true)
-            draw("Instagram: jai.sainath11   \u{2022}   saiskitchen.me", centerX: w / 2, y: fy + 88, size: 32, color: gold, bold: false)
+            draw("pahiskitchen.fi", centerX: w / 2, y: fy + 88, size: 32, color: gold, bold: false)
             orange.setStroke(); c.setLineWidth(8); c.stroke(CGRect(x: 14, y: 14, width: w - 28, height: h - 28))
         }
     }
@@ -381,7 +381,7 @@ struct MenuView: View {
             theme.background(scheme).ignoresSafeArea()
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Edit the menu for each day. Today's Kitchen shows it, and the poster is ready to share on WhatsApp / Instagram.")
+                    Text("Edit the menu for each day. Today's Kitchen shows it, and the poster is ready to share on WhatsApp.")
                         .font(.footnote).foregroundStyle(theme.secondaryText(scheme))
                     ForEach(1...7, id: \.self) { d in
                         VStack(alignment: .leading, spacing: 2) {
@@ -394,7 +394,7 @@ struct MenuView: View {
                     Button("Share weekly menu poster (image)") {
                         store.saveMenu(texts)
                         let img = MenuPoster.render(menu: texts, price: store.settings.defaultTiffinPrice)
-                        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Sais_Kitchen_Weekly_Menu.png")
+                        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Pahis_Kitchen_Weekly_Menu.png")
                         if let data = img.pngData() { try? data.write(to: url); shareItems = [url] }
                     }.buttonStyle(.bordered)
                     Button("Reset to standard menu") { texts = DefaultMenu.days; saved = false }

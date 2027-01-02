@@ -134,13 +134,13 @@ data class Quad(val a: String, val b: Double, val c: Double, val d: Double)
 
 fun qaNames() {
     fun nm(old: String, addr: String = "") = NameStd.parse(old, addr).let { NameStd.build(it.base, it.place, it.male == true) }
-    check("bhai name", nm("Saumil bhai") == "Saumil Bhai Sai's Kitchen", nm("Saumil bhai"))
-    check("noise stripped", nm("Pranauv sai tifin leppavara", "") == "Pranauv Leppävaara Bhai Sai's Kitchen", nm("Pranauv sai tifin leppavara"))
-    check("flag emoji", nm("Parthiv Bhatt 🇫🇮 Sai's tiffin") == "Parthiv Bhatt Bhai Sai's Kitchen", nm("Parthiv Bhatt 🇫🇮 Sai's tiffin"))
-    check("female", nm("Priti") == "Priti Sai's Kitchen", nm("Priti"))
-    check("idempotent", nm("Sudhansu Bhai Sai's Kitchen") == "Sudhansu Bhai Sai's Kitchen", nm("Sudhansu Bhai Sai's Kitchen"))
-    check("iso omena", nm("Bhargav sai tifin iso omena") == "Bhargav Iso Omena Bhai Sai's Kitchen", nm("Bhargav sai tifin iso omena"))
-    val c = listOf("Pranav Bhai Anand pasila", "Sudhansu Bhai Sai's Kitchen").map { Customer(name = it, phone = "1") }
+    check("bhai name", nm("Saumil bhai") == "Saumil Bhai Pahi's Kitchen", nm("Saumil bhai"))
+    check("noise stripped", nm("Pranauv sai tifin leppavara", "") == "Pranauv Leppävaara Bhai Pahi's Kitchen", nm("Pranauv sai tifin leppavara"))
+    check("flag emoji", nm("Parthiv Bhatt 🇫🇮 Sai's tiffin") == "Parthiv Bhatt Bhai Pahi's Kitchen", nm("Parthiv Bhatt 🇫🇮 Sai's tiffin"))
+    check("female", nm("Priti") == "Priti Pahi's Kitchen", nm("Priti"))
+    check("idempotent", nm("Sudhansu Bhai Pahi's Kitchen") == "Sudhansu Bhai Pahi's Kitchen", nm("Sudhansu Bhai Pahi's Kitchen"))
+    check("iso omena", nm("Bhargav sai tifin iso omena") == "Bhargav Iso Omena Bhai Pahi's Kitchen", nm("Bhargav sai tifin iso omena"))
+    val c = listOf("Pranav Bhai Anand pasila", "Sudhansu Bhai Pahi's Kitchen").map { Customer(name = it, phone = "1") }
     check("match ignores suffix", EntryPlanner.match("sudhansu", c).kind == EntryPlanner.Kind.EXACT)
-    check("match typo with suffix", EntryPlanner.match("sudhanshu", c).candidates.firstOrNull()?.name == "Sudhansu Bhai Sai's Kitchen")
+    check("match typo with suffix", EntryPlanner.match("sudhanshu", c).candidates.firstOrNull()?.name == "Sudhansu Bhai Pahi's Kitchen")
 }

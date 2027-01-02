@@ -228,7 +228,7 @@ enum InvoicePDFGenerator {
 
     /// Every customer's invoice in one PDF, each starting on a new page.
     static func makeCombined(_ list: [InvoiceSummary], label: String) throws -> URL {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Sai_Kitchen_All_Invoices_\(label.replacingOccurrences(of: " ", with: "_")).pdf")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Pahi_Kitchen_All_Invoices_\(label.replacingOccurrences(of: " ", with: "_")).pdf")
         let base = Int(Date().timeIntervalSince1970 * 1000)
         try write(to: url) { ctx in
             for (i, s) in list.enumerated() { render(s, into: ctx, invoiceNo: "INV-\(base + i)") }

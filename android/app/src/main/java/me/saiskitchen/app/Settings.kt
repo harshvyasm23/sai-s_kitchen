@@ -25,7 +25,7 @@ fun SettingsScreen(store: KitchenStore, onOpen: (String) -> Unit) {
                 val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
                 store.importJson(text).message()
             } catch (e: Exception) {
-                "Import failed. Please choose a Sai's Kitchen backup (.json) file.\n(${e.message})"
+                "Import failed. Please choose a Pahi's Kitchen backup (.json) file.\n(${e.message})"
             }
         }
     }
@@ -56,7 +56,7 @@ fun SettingsScreen(store: KitchenStore, onOpen: (String) -> Unit) {
                 }
             }
             TextButton(onClick = { onOpen("names") }, modifier = Modifier.fillMaxWidth()) {
-                Column(Modifier.fillMaxWidth()) { Text("Standardize Names"); Text("Name Bhai Sai's Kitchen format for every customer", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Column(Modifier.fillMaxWidth()) { Text("Standardize Names"); Text("Name Bhai Pahi's Kitchen format for every customer", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
             TextButton(onClick = { onOpen("outstanding") }, modifier = Modifier.fillMaxWidth()) {
                 Column(Modifier.fillMaxWidth()) { Text("Outstanding Report"); Text("Check pending payments", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }

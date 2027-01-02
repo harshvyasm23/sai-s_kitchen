@@ -147,9 +147,9 @@ nonisolated struct AppSettings: Codable, Hashable, Sendable {
         currency: "EUR",
         defaultTiffinPrice: 20,
         defaultDeliveryCharge: 2,
-        companyName: "Sai's Kitchen",
+        companyName: "Pahi's Kitchen",
         companyPhone: "+358442355458",
-        companyAddress: "Instagram: Jai.sainath11 | Website: saiskitchen.me"
+        companyAddress: "Website: pahiskitchen.fi"
     )
 }
 

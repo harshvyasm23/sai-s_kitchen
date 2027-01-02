@@ -52,7 +52,7 @@ fun DashboardScreen(store: KitchenStore, onOpen: (String) -> Unit = {}) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         GradientBox(Modifier.fillMaxWidth().clip(RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp))) {
             Column(Modifier.statusBarsPadding().padding(24.dp).padding(top = 24.dp, bottom = 12.dp)) {
-                Text("Sai's Kitchen", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
+                Text("Pahi's Kitchen", color = Color.White, fontSize = 40.sp, fontWeight = FontWeight.Black, letterSpacing = (-1.5).sp)
                 Spacer(Modifier.height(6.dp))
                 Box(Modifier.clip(RoundedCornerShape(50)).background(Brand.yellow).padding(horizontal = 12.dp, vertical = 5.dp)) {
                     Text("Pure veg • Homemade • Fresh", color = Brand.ink, fontSize = 13.sp, fontWeight = FontWeight.ExtraBold)

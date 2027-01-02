@@ -20,7 +20,7 @@ data class OutstandingRow(
     val balance get() = (previous + tiffin + catering - paid).cents()
 }
 
-/** A4 outstanding report: Sai's Kitchen header, total outstanding amount, per-customer table. */
+/** A4 outstanding report: Pahi's Kitchen header, total outstanding amount, per-customer table. */
 object ReportPdf {
     private const val W = 595
     private const val H = 842

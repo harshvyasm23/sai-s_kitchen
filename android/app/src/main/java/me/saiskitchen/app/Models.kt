@@ -103,9 +103,9 @@ data class AppSettings(
     val currency: String = "EUR",
     val defaultTiffinPrice: Double = 8.0,
     val defaultDeliveryCharge: Double = 0.5,
-    val companyName: String = "Sai's Kitchen",
+    val companyName: String = "Pahi's Kitchen",
     val companyPhone: String = "0442355458",
-    val companyAddress: String = "Instagram: jai.sainath11 | Website: saiskitchen.me",
+    val companyAddress: String = "Website: pahiskitchen.fi",
 )
 
 data class DashboardMetrics(

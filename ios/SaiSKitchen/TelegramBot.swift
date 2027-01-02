@@ -72,7 +72,7 @@ enum TelegramBot {
             if t.hasPrefix("/start"), t.dropFirst(6).trimmingCharacters(in: .whitespaces) == pairingCode {
                 d.set((chats.union([chat])).map(String.init).joined(separator: ","), forKey: "tg_chats")
                 d.removeObject(forKey: "tg_code")
-                return "Connected ✅ This chat can now send entries to the Sai's Kitchen app.\n\n" + help
+                return "Connected ✅ This chat can now send entries to the Pahi's Kitchen app.\n\n" + help
             }
             return "To connect, send: /start <the 4-digit code shown in the app's Settings>"
         }

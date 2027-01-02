@@ -125,7 +125,7 @@ fun BulkInvoicesScreen(store: KitchenStore, onClose: () -> Unit) {
         if (rows.isEmpty()) Text("No entries in this period.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         else {
             val label = "${start}_${end}"
-            val msg = { "Hello, here is your Sai's Kitchen invoice for ${Fmt.displayDate(start)} - ${Fmt.displayDate(end)}. Thank you! 🙏" }
+            val msg = { "Hello, here is your Pahi's Kitchen invoice for ${Fmt.displayDate(start)} - ${Fmt.displayDate(end)}. Thank you! 🙏" }
             AppCard {
                 Text("${chosen.size} invoices selected  •  total ${Fmt.currency(chosen.sumOf { it.second.tiffinTotal + it.second.cateringTotal }, cur)}", fontWeight = FontWeight.Bold)
             }

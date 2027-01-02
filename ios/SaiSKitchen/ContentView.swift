@@ -140,7 +140,7 @@ struct DashboardView: View {
                             .padding(.vertical, 7)
                             .background(.white.opacity(0.18), in: .capsule)
                     }
-                    Text("Sai's Kitchen")
+                    Text("Pahi's Kitchen")
                         .font(.system(size: 40, weight: .black, design: .rounded))
                         .tracking(-1)
                         .foregroundStyle(.white)
@@ -1021,7 +1021,7 @@ struct SettingsView: View {
     private func export(_ kind: String) {
         do {
             let data = try DataExchange.build(store: store, kind: kind)
-            let name = "saiskitchen-\(kind)-\(AppFormatters.isoDate(Date())).json"
+            let name = "pahiskitchen-\(kind)-\(AppFormatters.isoDate(Date())).json"
             let url = FileManager.default.temporaryDirectory.appendingPathComponent(name)
             try data.write(to: url)
             exportFile = ExportFile(url: url)

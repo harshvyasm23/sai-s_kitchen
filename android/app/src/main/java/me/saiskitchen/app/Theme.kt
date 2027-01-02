@@ -14,7 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Sai's Kitchen: chili orange on warm cream, leaf green hero, maroon accents, thick ink outlines. */
+/** Pahi's Kitchen: chili orange on warm cream, leaf green hero, maroon accents, thick ink outlines. */
 object Brand {
     val primary = Color(0xFFFF5A1F)     // chili
     val secondary = Color(0xFF8E1B3D)   // maroon

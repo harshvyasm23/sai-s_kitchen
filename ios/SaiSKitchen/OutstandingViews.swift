@@ -189,7 +189,7 @@ struct OutstandingReportView: View {
 
     private func reminder(_ r: OutstandingRow, _ cur: String) -> String {
         let first = r.name.split(separator: " ").first.map(String.init) ?? r.name
-        return "Hello \(first), this is Sai's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Thank you! \u{1F64F}"
+        return "Hello \(first), this is Pahi's Kitchen. Your balance for \(label) is \(AppFormatters.currency(r.balance, code: cur)). Thank you! \u{1F64F}"
     }
 
     private func makePDF(_ list: [OutstandingRow], save: Bool) {

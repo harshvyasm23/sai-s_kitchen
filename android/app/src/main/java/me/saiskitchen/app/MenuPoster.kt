@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import java.io.File
 
-/** Draws the weekly tiffin menu as a shareable image in the Sai's Kitchen colours (cream, green, maroon, orange). */
+/** Draws the weekly tiffin menu as a shareable image in the Pahi's Kitchen colours (cream, green, maroon, orange). */
 object MenuPoster {
     private const val GREEN = 0xFF1F6B3A.toInt()
     private const val MAROON = 0xFF7B1E2B.toInt()
@@ -36,7 +36,7 @@ object MenuPoster {
         // header
         c.drawRect(0f, 0f, w.toFloat(), 250f, Paint().apply { color = GREEN })
         text(c, "|| Jai Siya Ram || Jai Sai Nath ||", w / 2f, 58f, 30f, 0xFFFFE9B8.toInt(), false, Paint.Align.CENTER)
-        text(c, "Sai's Kitchen", w / 2f, 150f, 92f, Color.WHITE, true, Paint.Align.CENTER)
+        text(c, "Pahi's Kitchen", w / 2f, 150f, 92f, Color.WHITE, true, Paint.Align.CENTER)
         text(c, "Taste That Feels Like Home", w / 2f, 205f, 34f, 0xFFFFE9B8.toInt(), false, Paint.Align.CENTER)
         c.drawRect(0f, 250f, w.toFloat(), 340f, Paint().apply { color = MAROON })
         text(c, "WEEKLY TIFFIN MENU  •  ${price.clean()}€ PER TIFFIN", w / 2f, 308f, 40f, Color.WHITE, true, Paint.Align.CENTER)
@@ -63,7 +63,7 @@ object MenuPoster {
         val fy = h - 150f
         c.drawRect(0f, fy, w.toFloat(), h.toFloat(), Paint().apply { color = GREEN })
         text(c, "Call / WhatsApp: 0442355458", w / 2f, fy + 55f, 40f, Color.WHITE, true, Paint.Align.CENTER)
-        text(c, "Instagram: jai.sainath11   •   saiskitchen.me", w / 2f, fy + 105f, 32f, 0xFFFFE9B8.toInt(), false, Paint.Align.CENTER)
+        text(c, "pahiskitchen.fi", w / 2f, fy + 105f, 32f, 0xFFFFE9B8.toInt(), false, Paint.Align.CENTER)
         // border
         val b = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 8f; color = ORANGE }
         c.drawRect(14f, 14f, w - 14f, h - 14f, b)
@@ -83,7 +83,7 @@ object MenuPoster {
 
     fun share(context: Context, menu: Map<Int, String>, price: Double) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val file = File(dir, "Sais_Kitchen_Weekly_Menu.png")
+        val file = File(dir, "Pahis_Kitchen_Weekly_Menu.png")
         file.outputStream().use { render(menu, price).compress(Bitmap.CompressFormat.PNG, 100, it) }
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         val send = Intent(Intent.ACTION_SEND).apply {
@@ -105,7 +105,7 @@ fun MenuScreen(store: KitchenStore, onClose: () -> Unit) {
     val texts = remember { mutableStateMapOf<Int, String>().apply { putAll(store.menu) } }
     var saved by remember { mutableStateOf(false) }
     OverlayScaffold("Weekly Menu & Poster", onClose) {
-        Text("Edit the menu for each day. The Today's Kitchen screen shows it, and the poster is ready to share on WhatsApp / Instagram.",
+        Text("Edit the menu for each day. The Today's Kitchen screen shows it, and the poster is ready to share on WhatsApp.",
             fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
         (1..7).forEach { d ->
             OutlinedTextField(

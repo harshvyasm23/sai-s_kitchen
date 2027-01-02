@@ -1,17 +1,17 @@
 package me.saiskitchen.app
 
-/** Turns messy customer names into the standard form: "Name Bhai Sai's Kitchen" (gents) / "Name Sai's Kitchen" (ladies). */
+/** Turns messy customer names into the standard form: "Name Bhai Pahi's Kitchen" (gents) / "Name Pahi's Kitchen" (ladies). */
 object NameStd {
-    const val SUFFIX = "Sai's Kitchen"
+    const val SUFFIX = "Pahi's Kitchen"
     private val MALE_WORDS = setOf("bhai", "bhaiya", "bhaiyya")
     private val FEMALE_WORDS = setOf("ben", "behen", "bhabhi", "lady", "ladies", "madam")
-    private val NOISE = setOf("sai", "s", "sais", "tiffin", "tifin", "tiffen", "tiffins", "tifins", "kitchen", "service", "ji", "gents") + MALE_WORDS + FEMALE_WORDS
+    private val NOISE = setOf("sai", "s", "sais", "pahi", "pahis", "tiffin", "tifin", "tiffen", "tiffins", "tifins", "kitchen", "service", "ji", "gents") + MALE_WORDS + FEMALE_WORDS
     private val PLACE_FILLER = setOf("iso", "at", "in", "railway", "station", "helsinki")
     private val FEMALE_NAMES = setOf("priti", "priya", "meena", "meenakshi", "pooja", "neha", "kavita", "anita", "sunita", "rekha", "divya", "jyoti",
         "sonal", "hetal", "nisha", "ritu", "aroona", "sneha", "shweta", "deepa", "dipti", "komal", "mina", "rina", "hema", "bhavna", "shilpa", "sapna")
     private val SHORT = mapOf("omena" to "Iso Omena", "pasila" to "Pasila", "lepp" to "Leppävaara", "myyr" to "Myyrmäki", "station" to "Helsinki")
 
-    /** Words that identify the person, without "Bhai", "Sai's Kitchen", tiffin words. Used to match typed names. */
+    /** Words that identify the person, without "Bhai", "Pahi's Kitchen", tiffin words. Used to match typed names. */
     fun core(s: String): String =
         WhatsAppParser.norm(s).split(Regex("[^a-z0-9]+")).filter { it.isNotEmpty() && it !in NOISE }.joinToString(" ")
 

@@ -40,7 +40,7 @@ struct ParsedBackup {
 
 enum ExchangeError: LocalizedError {
     case invalidFile
-    var errorDescription: String? { "This is not a Sai's Kitchen backup file." }
+    var errorDescription: String? { "This is not a Pahi's Kitchen backup file." }
 }
 
 struct ExportFile: Identifiable {

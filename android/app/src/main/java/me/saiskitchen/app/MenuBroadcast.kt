@@ -44,12 +44,12 @@ object WaBusiness {
 
     /** Plain text version, used for the normal WhatsApp fallback. */
     fun plainText(name: String, d: LocalDate, menu: String) =
-        "Hello ${name.trim().split(" ").first()}, tomorrow's menu at Sai's Kitchen (${dateLabel(d)}):\n${clean(menu)}\n\n" +
+        "Hello ${name.trim().split(" ").first()}, tomorrow's menu at Pahi's Kitchen (${dateLabel(d)}):\n${clean(menu)}\n\n" +
             "Pure veg, homemade with love 🙏. Order or change: 0442355458"
 
     /** One message for everyone (broadcast list / channel / group). */
     fun groupText(d: LocalDate, menu: String) =
-        "🙏 Jai Sai Nath 🙏\nTomorrow's menu at Sai's Kitchen (${dateLabel(d)}):\n${clean(menu)}\n\n" +
+        "🙏 Jai Sai Nath 🙏\nTomorrow's menu at Pahi's Kitchen (${dateLabel(d)}):\n${clean(menu)}\n\n" +
             "Pure veg, homemade with love.\nOrder or change by call/WhatsApp: 0442355458"
 
     /** Returns null on success, otherwise the error text from Meta. */
@@ -112,7 +112,7 @@ fun MenuBroadcastScreen(store: KitchenStore, onClose: () -> Unit) {
             }
             if (showSetup) {
                 Text("Sending from +358 44 235 5458 needs a Meta WhatsApp Business Cloud API account and one approved message template. " +
-                    "Template body to create (category Utility): \"Hello {{1}}, tomorrow's menu at Sai's Kitchen ({{2}}): {{3}}. Pure veg, homemade with love. Order or change: 0442355458\"",
+                    "Template body to create (category Utility): \"Hello {{1}}, tomorrow's menu at Pahi's Kitchen ({{2}}): {{3}}. Pure veg, homemade with love. Order or change: 0442355458\"",
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(phoneId, { phoneId = it }, label = { Text("Phone number ID") }, singleLine = true, modifier = Modifier.fillMaxWidth())

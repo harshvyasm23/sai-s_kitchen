@@ -1,4 +1,4 @@
-# Sai's Kitchen – Tiffin & Invoice Tracker
+# Pahi's Kitchen – Tiffin & Invoice Tracker
 
 Two fully native apps, no Expo, no Rork, no server, no accounts. All data stays on the phone.
 

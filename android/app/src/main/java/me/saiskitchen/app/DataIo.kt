@@ -111,8 +111,8 @@ object DataIo {
     fun share(context: Context, store: KitchenStore, kind: String) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
         val name = when (kind) {
-            "customers" -> "sai-kitchen-customers"; "tiffins" -> "sai-kitchen-tiffins"
-            "catering" -> "sai-kitchen-catering"; else -> "sai-kitchen-backup"
+            "customers" -> "pahis-kitchen-customers"; "tiffins" -> "pahis-kitchen-tiffins"
+            "catering" -> "pahis-kitchen-catering"; else -> "pahis-kitchen-backup"
         } + "-${LocalDate.now()}.json"
         val file = File(dir, name).apply { writeText(build(store, kind)) }
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)

@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// Turns messy customer names into the standard form: "Name Bhai Sai's Kitchen" (gents) / "Name Sai's Kitchen" (ladies).
+/// Turns messy customer names into the standard form: "Name Bhai Pahi's Kitchen" (gents) / "Name Pahi's Kitchen" (ladies).
 enum NameStd {
-    static let suffix = "Sai's Kitchen"
+    static let suffix = "Pahi's Kitchen"
     static let maleWords: Set<String> = ["bhai", "bhaiya", "bhaiyya"]
     static let femaleWords: Set<String> = ["ben", "behen", "bhabhi", "lady", "ladies", "madam"]
-    static let noise: Set<String> = Set(["sai", "s", "sais", "tiffin", "tifin", "tiffen", "tiffins", "tifins", "kitchen", "service", "ji", "gents"]).union(maleWords).union(femaleWords)
+    static let noise: Set<String> = Set(["sai", "s", "sais", "pahi", "pahis", "tiffin", "tifin", "tiffen", "tiffins", "tifins", "kitchen", "service", "ji", "gents"]).union(maleWords).union(femaleWords)
     static let placeFiller: Set<String> = ["iso", "at", "in", "railway", "station", "helsinki"]
     static let femaleNames: Set<String> = ["priti", "priya", "meena", "meenakshi", "pooja", "neha", "kavita", "anita", "sunita", "rekha", "divya", "jyoti",
         "sonal", "hetal", "nisha", "ritu", "aroona", "sneha", "shweta", "deepa", "dipti", "komal", "mina", "rina", "hema", "bhavna", "shilpa", "sapna"]
@@ -15,7 +15,7 @@ enum NameStd {
         s.components(separatedBy: CharacterSet.letters.inverted).filter { !$0.isEmpty }
     }
 
-    /// Words that identify the person, without "Bhai", "Sai's Kitchen", tiffin words. Used to match typed names.
+    /// Words that identify the person, without "Bhai", "Pahi's Kitchen", tiffin words. Used to match typed names.
     static func core(_ s: String) -> String {
         WhatsAppParser.norm(s).components(separatedBy: CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789").inverted)
             .filter { !$0.isEmpty && !noise.contains($0) }.joined(separator: " ")

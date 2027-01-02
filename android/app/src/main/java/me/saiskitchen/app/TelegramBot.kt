@@ -116,7 +116,7 @@ object TelegramBot {
             if (code.isEmpty()) return null
             if (t.startsWith("/start") && t.removePrefix("/start").trim() == code) {
                 p.edit().putString("chats", (known + chat).joinToString(",")).remove("code").apply()
-                return "Connected ✅ This chat can now send entries to the Sai's Kitchen app.\n\n$HELP"
+                return "Connected ✅ This chat can now send entries to the Pahi's Kitchen app.\n\n$HELP"
             }
             return "To connect, send: /start <the 4-digit code shown in the app's Settings>"
         }

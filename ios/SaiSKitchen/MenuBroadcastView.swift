@@ -26,12 +26,12 @@ enum WaBusiness {
 
     static func plainText(name: String, date: Date, menu: String) -> String {
         let first = name.split(separator: " ").first.map(String.init) ?? name
-        return "Hello \(first), tomorrow's menu at Sai's Kitchen (\(dateLabel(date))):\n\(clean(menu))\n\nPure veg, homemade with love \u{1F64F}. Order or change: 0442355458"
+        return "Hello \(first), tomorrow's menu at Pahi's Kitchen (\(dateLabel(date))):\n\(clean(menu))\n\nPure veg, homemade with love \u{1F64F}. Order or change: 0442355458"
     }
 
     /// One message for everyone (broadcast list / channel / group).
     static func groupText(date: Date, menu: String) -> String {
-        "\u{1F64F} Jai Sai Nath \u{1F64F}\nTomorrow's menu at Sai's Kitchen (\(dateLabel(date))):\n\(clean(menu))\n\nPure veg, homemade with love.\nOrder or change by call/WhatsApp: 0442355458"
+        "\u{1F64F} Jai Sai Nath \u{1F64F}\nTomorrow's menu at Pahi's Kitchen (\(dateLabel(date))):\n\(clean(menu))\n\nPure veg, homemade with love.\nOrder or change by call/WhatsApp: 0442355458"
     }
 
     /// Returns nil on success, otherwise the error text from Meta.
@@ -105,7 +105,7 @@ struct MenuBroadcastView: View {
                             Button(showSetup ? "Hide" : (WaBusiness.isConfigured ? "Edit \u{2713}" : "Set up")) { showSetup.toggle() }
                         }
                         if showSetup {
-                            Text("Sending from +358 44 235 5458 needs a Meta WhatsApp Business Cloud API account and one approved message template. Template body to create (category Utility): \"Hello {{1}}, tomorrow's menu at Sai's Kitchen ({{2}}): {{3}}. Pure veg, homemade with love. Order or change: 0442355458\"")
+                            Text("Sending from +358 44 235 5458 needs a Meta WhatsApp Business Cloud API account and one approved message template. Template body to create (category Utility): \"Hello {{1}}, tomorrow's menu at Pahi's Kitchen ({{2}}): {{3}}. Pure veg, homemade with love. Order or change: 0442355458\"")
                                 .font(.caption).foregroundStyle(theme.secondaryText(scheme))
                             TextField("Phone number ID", text: $phoneId).textFieldStyle(.roundedBorder).textInputAutocapitalization(.never)
                             SecureField("Access token (permanent)", text: $token).textFieldStyle(.roundedBorder)

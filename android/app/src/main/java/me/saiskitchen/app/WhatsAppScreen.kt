@@ -78,7 +78,7 @@ fun WhatsAppScreen(store: KitchenStore, initialText: String, onClose: () -> Unit
     }) {
         AppCard {
             Text("Paste your WhatsApp message", fontWeight = FontWeight.Bold)
-            Text("Tip: in WhatsApp, long-press the message → Share → Sai's Kitchen.", fontSize = 12.sp,
+            Text("Tip: in WhatsApp, long-press the message → Share → Pahi's Kitchen.", fontSize = 12.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(text, { text = it }, modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp),
